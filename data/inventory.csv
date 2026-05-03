@@ -1,0 +1,5 @@
+id,name,category,quantity,reorderLevel,unitPrice,supplier,location,notes
+1,Laptop Charger,ELECTRONICS,8,5,24.99,Campus Tech Store,Storage Shelf A,Universal USB-C chargers
+2,Club T-Shirt,MERCHANDISE,25,10,12.5,Local Print Shop,Box 2,Medium and large sizes
+3,Poster Paper,SUPPLIES,4,5,7.25,Office Depot,Cabinet 1,Low stock soon
+4,Microphone,EQUIPMENT,2,1,49.99,Amazon,Media Closet,For events

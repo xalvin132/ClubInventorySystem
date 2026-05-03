@@ -1,0 +1,78 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+title Club Inventory System - UML Class Diagram
+
+class MainApp {
+  - InventoryService service
+  - TableView table
+  + start(Stage): void
+  - addItem(): void
+  - updateItem(): void
+  - deleteItem(): void
+  - refreshTable(List): void
+}
+
+class InventoryService {
+  - InventoryRepository repository
+  - List<InventoryItem> items
+  + getAllItems(): List<InventoryItem>
+  + search(String): List<InventoryItem>
+  + getLowStockItems(): List<InventoryItem>
+  + addItem(InventoryItem): void
+  + updateItem(InventoryItem): void
+  + deleteItem(int): void
+  + getTotalInventoryValue(): double
+}
+
+interface InventoryRepository {
+  + loadItems(): List<InventoryItem>
+  + saveItems(List<InventoryItem>): void
+}
+
+class CsvInventoryRepository {
+  - Path filePath
+  + loadItems(): List<InventoryItem>
+  + saveItems(List<InventoryItem>): void
+}
+
+class InventoryItem {
+  - int id
+  - String name
+  - Category category
+  - int quantity
+  - int reorderLevel
+  - double unitPrice
+  - String supplier
+  - String location
+  - String notes
+  + getStockStatus(): StockStatus
+  + getInventoryValue(): double
+  + matches(String): boolean
+}
+
+enum Category {
+  SUPPLIES
+  EQUIPMENT
+  MERCHANDISE
+  ELECTRONICS
+  FOOD
+  OTHER
+}
+
+enum StockStatus {
+  OUT_OF_STOCK
+  LOW_STOCK
+  IN_STOCK
+}
+
+class ValidationException
+
+MainApp --> InventoryService : uses
+InventoryService --> InventoryRepository : depends on
+CsvInventoryRepository ..|> InventoryRepository
+InventoryService o--> InventoryItem : manages
+InventoryItem --> Category
+InventoryItem --> StockStatus
+InventoryService ..> ValidationException : throws
+@enduml
